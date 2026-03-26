@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veg Food Battle</title>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg,#ffecd2,#fcb69f);
+    margin:0;
+}
+.container {
+    margin-top: 60px;
+}
+button {
+    padding: 18px 30px;
+    margin: 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 15px;
+    border: none;
+    color: white;
+    transition: 0.3s;
+}
+#option1 { background: linear-gradient(45deg,#36d1dc,#5b86e5); }
+#option2 { background: linear-gradient(45deg,#ff7e5f,#feb47b); }
+button:hover { transform: scale(1.1); }
+h1 { color: #222; font-size: 32px; }
+h2 { color:#444; }
+.card {
+    background:white;
+    display:inline-block;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+<body>
+
+<h1>🥗 Veg Food Battle</h1>
+<div class="container">
+  <div class="card">
+    <h2 id="round">Round 1</h2>
+    <button onclick="choose(0)" id="option1"></button>
+    <button onclick="choose(1)" id="option2"></button>
+  </div>
+</div>
+
+<script>
+let foods = [
+"Paneer Butter Masala","Chole Bhature","Veg Biryani","Masala Dosa","Idli Sambar","Rajma Chawal","Pav Bhaji","Aloo Paratha","Palak Paneer","Dal Makhani",
+"Vegetable Pulao","Samosa","Kachori","Dhokla","Handvo","Thepla","Undhiyu","Khichdi","Fafda","Jalebi",
+"Vada Pav","Misal Pav","Upma","Poha","Sabudana Khichdi","Veg Fried Rice","Hakka Noodles","Spring Rolls","Manchurian","Chilli Paneer",
+"Veg Burger","Veg Pizza","Grilled Sandwich","Cheese Sandwich","Club Sandwich","Pasta Alfredo","Pasta Arrabiata","Mac and Cheese","Garlic Bread","Nachos",
+"Tacos","Quesadilla","Enchiladas","Falafel","Hummus","Pita Bread","Stuffed Capsicum","Baingan Bharta","Aloo Gobi","Bhindi Masala",
+"Tinda Sabzi","Lauki Kofta","Sarson da Saag","Makki di Roti","Veg Cutlet","Paneer Tikka","Veg Seekh Kebab","Hara Bhara Kebab","Corn Chaat",
+"Bhel Puri","Sev Puri","Dahi Puri","Ragda Pattice","Pani Puri","Aloo Tikki","Chaat Papdi","Vegetable Soup","Tomato Soup",
+"Sweet Corn Soup","Veg Momos","Paneer Pakora","Onion Pakora","Bread Pakora","Mirchi Bhajji",
+"Chocolate Cake","Vanilla Cake","Ice Cream","Kulfi","Rasgulla","Gulab Jamun","Kaju Katli","Barfi","Ladoo","Halwa",
+"Shrikhand","Basundi","Rabri","Fruit Custard","Mango Shake","Banana Shake","Cold Coffee","Lassi","Buttermilk",
+"Green Salad","Russian Salad","Sprouts Salad","Fruit Salad","Veg Wrap","Paneer Wrap","Veg Roll","Frankie","Veg Hot Dog",
+"Stuffed Paratha","Butter Naan","Garlic Naan","Tandoori Roti","Kulcha","Bhatura","Poori",
+"Dal Tadka","Yellow Dal","Sambar","Kadhi","Gujarati Kadhi","Mix Veg","Paneer Lababdar","Korma",
+
+// --- 200+ MORE FOODS ---
+"Veg Sushi","Veg Ramen","Veg Udon","Veg Tempura","Tofu Stir Fry","Veg Dumplings","Veg Lasagna","Veg Risotto","Bruschetta","Stuffed Mushrooms",
+"Veg Shawarma","Veg Burrito","Veg Queso","Veg Sliders","Veg Nuggets","Veg Popcorn","Corn Pizza","Spinach Pizza","Paneer Pizza","Farmhouse Pizza",
+"Veg Calzone","Veg Stromboli","Veg Pancakes","Veg Waffles","Fruit Pancakes","Chocolate Pancakes","Veg Crepes","Nutella Crepes","Veg Donuts","Choco Donuts",
+"Veg Muffins","Blueberry Muffins","Choco Chip Muffins","Veg Cupcakes","Red Velvet Cake","Brownie","Choco Lava Cake","Fudge","Caramel Custard","Pudding",
+"Veg Pie","Apple Pie","Veg Tart","Fruit Tart","Veg Croissant","Garlic Croissant","Veg Bagel","Cream Cheese Bagel","Veg Toast","Avocado Toast",
+"Cheese Toast","Corn Toast","Veg Omelette (eggless)","Veg Scramble","Veg Sausage","Veg Ham","Veg Bacon","Veg Steak","Veg Grill","Veg BBQ",
+"Veg Kebabs","Paneer Skewers","Veg Skewers","Corn Skewers","Veg Curry","Thai Green Curry","Thai Red Curry","Veg Pad Thai","Veg Fried Noodles","Veg Chowmein",
+"Veg Sizzler","Paneer Sizzler","Veg Platter","Snack Platter","Veg Combo","Mini Thali","Gujarati Thali","Punjabi Thali","South Indian Thali","Rajasthani Thali",
+"Veg Bento","Veg Meal Box","Veg Lunch Box","Veg Dinner Combo","Veg Breakfast","Veg Snacks","Evening Snacks","Tea Time Snacks","Party Snacks","Street Food Mix",
+"Cheese Corn Balls","Veg Fingers","Veg Sticks","Veg Chips","Banana Chips","Potato Chips","Nacho Chips","Tortilla Chips","Veg Crackers","Cheese Crackers",
+"Veg Dip","Cheese Dip","Garlic Dip","Mint Chutney","Tamarind Chutney","Green Chutney","Tomato Ketchup","Mayonnaise","Veg Sauce","Hot Sauce",
+"Veg Pickle","Mango Pickle","Lemon Pickle","Mixed Pickle","Chilli Pickle","Veg Jam","Strawberry Jam","Mango Jam","Pineapple Jam","Mixed Fruit Jam",
+"Veg Smoothie","Green Smoothie","Fruit Smoothie","Protein Smoothie","Choco Shake","Oreo Shake","Kitkat Shake","Falooda","Rose Milk","Badam Milk",
+"Hot Chocolate","Masala Milk","Turmeric Milk","Herbal Tea","Green Tea","Lemon Tea","Black Tea","Iced Tea","Cold Drink","Soda",
+"Veg Energy Bar","Granola Bar","Muesli","Oats","Oatmeal","Cornflakes","Choco Flakes","Veg Cereal","Breakfast Bowl","Smoothie Bowl",
+"Veg Ice Pops","Fruit Ice Pops","Kulfi Stick","Ice Candy","Gola","Slush","Sorbet","Frozen Yogurt","Soft Serve","Gelato"
+];
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+shuffle(foods);
+
+let round = 1;
+let index = 0;
+let currentWinner = null;
+
+function loadOptions() {
+  if (round > 212) {
+    document.body.innerHTML = "<h1>🏆 Your Favorite Food is: " + currentWinner + "</h1>";
+    return;
+  }
+
+  document.getElementById("round").innerText = "Round " + round;
+
+  if (currentWinner === null) {
+    document.getElementById("option1").innerText = foods[index];
+    document.getElementById("option2").innerText = foods[index + 1];
+  } else {
+    document.getElementById("option1").innerText = currentWinner;
+    document.getElementById("option2").innerText = foods[index];
+  }
+}
+
+function choose(choice) {
+  if (currentWinner === null) {
+    currentWinner = foods[index + choice];
+    index += 2;
+  } else {
+    if (choice === 1) {
+      currentWinner = foods[index];
+    }
+    index++;
+  }
+
+  round++;
+
+  if (index >= foods.length) {
+    shuffle(foods);
+    index = 0;
+  }
+
+  loadOptions();
+}
+
+loadOptions();
+</script>
+
+</body>
+</html>
